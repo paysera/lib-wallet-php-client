@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## 2.9.0
 - Deprecated `Paysera_WalletApi_Client_WalletClient::sendTransactionFlashSms`: Wallet API removes `PUT transaction/{key}/flash/{walletId}`, so the call answers 404
+- Deprecated `Paysera_WalletApi_Client_WalletClient::acceptTransactionUsingPin` and `Paysera_WalletApi_Client_TokenRelatedWalletClient::acceptTransactionUsingCurrentPin`: Wallet API stops accepting transactions by PIN, so the call answers 400 `unsupported_grant_type`
 
 ## 2.8.1
 - Fixed "SSL certificate problem: self signed certificate in certificate chain" error caused by outdated CA bundle

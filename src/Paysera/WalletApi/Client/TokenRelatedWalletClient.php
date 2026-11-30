@@ -38,6 +38,7 @@ class Paysera_WalletApi_Client_TokenRelatedWalletClient extends Paysera_WalletAp
      *
      * @return Paysera_WalletApi_Entity_Transaction
      *
+     * @deprecated
      */
     public function acceptTransactionUsingCurrentPin($transactionKey, $pin, $fundsSources = array())
     {
