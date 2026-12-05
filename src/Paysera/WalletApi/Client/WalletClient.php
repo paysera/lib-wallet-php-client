@@ -377,6 +377,7 @@ class Paysera_WalletApi_Client_WalletClient extends Paysera_WalletApi_Client_Bas
      *
      * @return Paysera_WalletApi_Entity_Transaction
      *
+     * @deprecated
      */
     public function acceptTransactionUsingPin($transactionKey, $payer, $pin, $fundsSources = array())
     {
@@ -413,6 +414,8 @@ class Paysera_WalletApi_Client_WalletClient extends Paysera_WalletApi_Client_Bas
      * @return Paysera_WalletApi_Entity_Transaction
      *
      * @throws Paysera_WalletApi_Exception_ApiException
+     *
+     * @deprecated
      */
     public function sendTransactionFlashSms($transactionKey, $walletId)
     {
