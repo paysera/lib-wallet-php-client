@@ -34,7 +34,7 @@ class Paysera_WalletApi_EventDispatcher_EventDispatcher
      * Dispatches event to all listeners
      *
      * @param string                                  $eventName
-     * @param Paysera_WalletApi_EventDispatcher_Event $event
+     * @param Paysera_WalletApi_EventDispatcher_Event|null $event
      *
      * @return boolean whether at least one listener was registered
      */

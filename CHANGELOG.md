@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Deprecated `Paysera_WalletApi_Client_WalletClient::acceptTransactionUsingPin` and `Paysera_WalletApi_Client_TokenRelatedWalletClient::acceptTransactionUsingCurrentPin`: Wallet API stops accepting transactions by PIN, so the call answers 400 `unsupported_grant_type`
 - Fixed PHP 8.4 "Implicitly marking parameter as nullable is deprecated" notices: the 12 parameters typed with a class and defaulting to `null` now declare `?Type` explicitly, defaults unchanged
 - Changed minimum PHP version from 5.5 to 7.1, the first version with the `?Type` syntax
+- Fixed PHP 8.1+ "Passing null to parameter #2 ($numeric_prefix) of type string is deprecated" notices: `http_build_query` calls pass `''` instead of `null`, the built query is unchanged
 
 ## 2.8.1
 - Fixed "SSL certificate problem: self signed certificate in certificate chain" error caused by outdated CA bundle

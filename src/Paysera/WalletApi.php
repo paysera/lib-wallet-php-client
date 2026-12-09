@@ -38,8 +38,8 @@ class Paysera_WalletApi
      *
      * @param string                                          $clientId       client ID
      * @param string|Paysera_WalletApi_Http_ClientCertificate $authentication mac secret or certificate information
-     * @param Paysera_WalletApi_Util_Router                   $router         default is used if not passed
-     * @param Paysera_WalletApi_Container                     $container      default is used if not passed
+     * @param Paysera_WalletApi_Util_Router|null              $router         default is used if not passed
+     * @param Paysera_WalletApi_Container|null                $container      default is used if not passed
      */
     public function __construct(
         $clientId,
@@ -141,9 +141,9 @@ class Paysera_WalletApi
      *
      * This could be used for functionality that is not yet implemented in specific client classes.
      *
-     * @param string                                  $basePath
-     * @param Paysera_WalletApi_Entity_MacAccessToken $token
-     * @param array                                   $parameters project_id, location_id or some other parameters
+     * @param string                                       $basePath
+     * @param Paysera_WalletApi_Entity_MacAccessToken|null $token
+     * @param array                                        $parameters project_id, location_id or some other parameters
      *
      * @return Paysera_WalletApi_Client_BasicClient
      */
@@ -166,9 +166,9 @@ class Paysera_WalletApi
     }
 
     /**
-     * @param null                                    $basePath
-     * @param Paysera_WalletApi_Entity_MacAccessToken $token
-     * @param array                                   $parameters
+     * @param null                                         $basePath
+     * @param Paysera_WalletApi_Entity_MacAccessToken|null $token
+     * @param array                                        $parameters
      *
      * @return Paysera_WalletApi_EventDispatcher_EventDispatcher
      */
