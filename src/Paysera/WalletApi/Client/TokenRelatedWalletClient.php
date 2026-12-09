@@ -48,11 +48,11 @@ class Paysera_WalletApi_Client_TokenRelatedWalletClient extends Paysera_WalletAp
     /**
      * Gets statements for current wallet using API
      *
-     * @param Paysera_WalletApi_Entity_Statement_SearchFilter $filter
+     * @param Paysera_WalletApi_Entity_Statement_SearchFilter|null $filter
      *
      * @return Paysera_WalletApi_Entity_Search_Result|Paysera_WalletApi_Entity_Statement[]
      */
-    public function getCurrentWalletStatements(Paysera_WalletApi_Entity_Statement_SearchFilter $filter = null)
+    public function getCurrentWalletStatements(?Paysera_WalletApi_Entity_Statement_SearchFilter $filter = null)
     {
         return $this->getWalletStatements('me', $filter);
     }

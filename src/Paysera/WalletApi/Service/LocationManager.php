@@ -5,10 +5,10 @@ class Paysera_WalletApi_Service_LocationManager
 {
     /**
      * @param Paysera_WalletApi_Entity_Location $location
-     * @param DateTime $date
+     * @param DateTime|null $date
      * @return bool
      */
-    public function isLocationOpen(Paysera_WalletApi_Entity_Location $location, DateTime $date = null)
+    public function isLocationOpen(Paysera_WalletApi_Entity_Location $location, ?DateTime $date = null)
     {
         if (count($location->getWorkingHours()) === 0) {
             return false;
