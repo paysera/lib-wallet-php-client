@@ -141,7 +141,7 @@ class Paysera_WalletApi
      *
      * This could be used for functionality that is not yet implemented in specific client classes.
      *
-     * @param string                                       $basePath
+     * @param string|null                                  $basePath
      * @param Paysera_WalletApi_Entity_MacAccessToken|null $token
      * @param array                                        $parameters project_id, location_id or some other parameters
      *
@@ -166,7 +166,7 @@ class Paysera_WalletApi
     }
 
     /**
-     * @param null                                         $basePath
+     * @param string|null                                  $basePath
      * @param Paysera_WalletApi_Entity_MacAccessToken|null $token
      * @param array                                        $parameters
      *

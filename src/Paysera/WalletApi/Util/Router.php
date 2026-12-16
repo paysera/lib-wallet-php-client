@@ -131,7 +131,7 @@ class Paysera_WalletApi_Util_Router
      */
     private function resolveEndpointPath($endpoint, $path)
     {
-        if (substr($path, 0, 7) !== 'http://' && substr($path, 0, 8) !== 'https://') {
+        if (substr((string) $path, 0, 7) !== 'http://' && substr((string) $path, 0, 8) !== 'https://') {
             return $endpoint . $path;
         } else {
             return $path;
