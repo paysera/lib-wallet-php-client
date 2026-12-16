@@ -98,7 +98,7 @@ class Paysera_WalletApi_OAuth_Consumer
      *
      * @param array                              $scopes          can contain Paysera_WalletApi_OAuth_Consumer::SCOPE_* constants
      * @param string                             $redirectUri     takes current URI without authorization parameters if not passed
-     * @param Paysera_WalletApi_Entity_UserInformation $userInformation if passed, creates OAuth session by API with confirmed user's information
+     * @param Paysera_WalletApi_Entity_UserInformation|null $userInformation if passed, creates OAuth session by API with confirmed user's information
      * @param null $lang
      *
      * @return string
@@ -109,14 +109,14 @@ class Paysera_WalletApi_OAuth_Consumer
     public function getAuthorizationUri(
         array $scopes = array(),
         $redirectUri = null,
-        Paysera_WalletApi_Entity_UserInformation $userInformation = null,
+        ?Paysera_WalletApi_Entity_UserInformation $userInformation = null,
         $lang = null
     ) {
         if ($redirectUri === null) {
             $redirectUri = $this->getCurrentUri();
         }
         if ($userInformation === null) {
-            $query = http_build_query($this->getOAuthParameters($scopes, $redirectUri), null, '&');
+            $query = http_build_query($this->getOAuthParameters($scopes, $redirectUri), '', '&');
             return $this->router->getOAuthEndpoint($lang) . '?' . $query;
         } else {
             $parameters = $this->getOAuthParameters($scopes, $redirectUri);
@@ -142,7 +142,7 @@ class Paysera_WalletApi_OAuth_Consumer
         }
         $query = http_build_query(
             $this->getOAuthParameters($scopes, $redirectUri),
-            null,
+            '',
             '&'
         );
 
@@ -257,7 +257,7 @@ class Paysera_WalletApi_OAuth_Consumer
             'client_id'    => $this->clientId,
             'redirect_uri' => $redirectUri,
         );
-        $query = http_build_query($parameters, null, '&');
+        $query = http_build_query($parameters, '', '&');
         return $this->router->getRemindPasswordUri($userId, $lang) . '?' . $query;
     }
 

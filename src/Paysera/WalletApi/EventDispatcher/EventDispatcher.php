@@ -34,11 +34,11 @@ class Paysera_WalletApi_EventDispatcher_EventDispatcher
      * Dispatches event to all listeners
      *
      * @param string                                  $eventName
-     * @param Paysera_WalletApi_EventDispatcher_Event $event
+     * @param Paysera_WalletApi_EventDispatcher_Event|null $event
      *
      * @return boolean whether at least one listener was registered
      */
-    public function dispatch($eventName, Paysera_WalletApi_EventDispatcher_Event $event = null)
+    public function dispatch($eventName, ?Paysera_WalletApi_EventDispatcher_Event $event = null)
     {
         if (null === $event) {
             $event = new Paysera_WalletApi_EventDispatcher_Event();

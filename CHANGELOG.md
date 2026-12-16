@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## 2.9.0
 - Deprecated `Paysera_WalletApi_Client_WalletClient::sendTransactionFlashSms`: Wallet API removes `PUT transaction/{key}/flash/{walletId}`, so the call answers 404
 - Deprecated `Paysera_WalletApi_Client_WalletClient::acceptTransactionUsingPin` and `Paysera_WalletApi_Client_TokenRelatedWalletClient::acceptTransactionUsingCurrentPin`: Wallet API stops accepting transactions by PIN, so the call answers 400 `unsupported_grant_type`
+- Fixed PHP 8.4 "Implicitly marking parameter as nullable is deprecated" notices: the 12 parameters typed with a class and defaulting to `null` now declare `?Type` explicitly, defaults unchanged
+- Changed minimum PHP version from 5.5 to 7.1, the first version with the `?Type` syntax
+- Fixed PHP 8.1+ "Passing null to parameter #2 ($numeric_prefix) of type string is deprecated" notices: `http_build_query` calls pass `''` instead of `null`, the built query is unchanged
+- Fixed PHP 8.1+ "Passing null to parameter #1 ($string) of type string is deprecated" notices in `Paysera_WalletApi_Mapper::encodeFundsSource`, `Paysera_WalletApi_Entity_Client_Host::buildRegexp` and `Paysera_WalletApi_Util_Router::getApiEndpoint`/`getAuthEndpoint` called without a path: the values are cast to string, behaviour unchanged
+- Fixed `Paysera_WalletApi_Client_WalletClient::getLocations` and `getProjectLocations` throwing a `TypeError` on PHP 8 for a search filter without statuses
+- Fixed PHP 8.1+ "Return type of `Paysera_WalletApi_Entity_Search_Result::getIterator()` should either be compatible" notice: the method is marked `#[\ReturnTypeWillChange]`
 
 ## 2.8.1
 - Fixed "SSL certificate problem: self signed certificate in certificate chain" error caused by outdated CA bundle
