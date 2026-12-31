@@ -31,7 +31,7 @@ class Paysera_WalletApi
     /**
      * @var Paysera_WalletApi_Http_ClientCertificate|null
      */
-    protected $clientCertificate;
+    private $clientCertificate;
 
     /**
      * Constructor for entry point to client library.

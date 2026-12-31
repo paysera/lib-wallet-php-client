@@ -38,6 +38,19 @@ class Paysera_WalletApi_WalletApiTest extends PHPUnit_Framework_TestCase
         ));
     }
 
+    public function testCertificateOfTheRequestIsKept()
+    {
+        $requestCertificate = new Paysera_WalletApi_Http_ClientCertificate();
+        $requestCertificate->setCertificatePath('/request.crt');
+        $request = new Paysera_WalletApi_Http_Request('user/me');
+        $request->setClientCertificate($requestCertificate);
+        $setter = new Paysera_WalletApi_Listener_ClientCertificateSetter(new Paysera_WalletApi_Http_ClientCertificate());
+
+        $setter->onBeforeRequest(new Paysera_WalletApi_Event_RequestEvent($request, array()));
+
+        $this->assertSame($requestCertificate, $request->getClientCertificate());
+    }
+
     public function dataProviderForSentCertificateTest()
     {
         $certificate = new Paysera_WalletApi_Http_ClientCertificate();

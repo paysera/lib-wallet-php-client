@@ -5,7 +5,7 @@ class Paysera_WalletApi_Listener_ClientCertificateSetter implements Paysera_Wall
     /**
      * @var Paysera_WalletApi_Http_ClientCertificate
      */
-    protected $clientCertificate;
+    private $clientCertificate;
 
     /**
      * @param Paysera_WalletApi_Http_ClientCertificate $clientCertificate
@@ -17,7 +17,10 @@ class Paysera_WalletApi_Listener_ClientCertificateSetter implements Paysera_Wall
 
     public function onBeforeRequest(Paysera_WalletApi_Event_RequestEvent $event)
     {
-        $event->getRequest()->setClientCertificate(clone $this->clientCertificate);
+        $request = $event->getRequest();
+        if ($request->getClientCertificate() === null) {
+            $request->setClientCertificate(clone $this->clientCertificate);
+        }
     }
 
     public static function getSubscribedEvents()
