@@ -29,6 +29,11 @@ class Paysera_WalletApi
     protected $container;
 
     /**
+     * @var Paysera_WalletApi_Http_ClientCertificate|null
+     */
+    protected $clientCertificate;
+
+    /**
      * Constructor for entry point to client library.
      *
      * Credentials are required.
@@ -58,6 +63,9 @@ class Paysera_WalletApi
         $this->signer = $container->createAuthSigner($clientId, $authentication);
         $this->router = $router;
         $this->container = $container;
+        $this->clientCertificate = $authentication instanceof Paysera_WalletApi_Http_ClientCertificate
+            ? $authentication
+            : null;
     }
 
     /**
@@ -184,10 +192,15 @@ class Paysera_WalletApi
             $requestSigner = $this->container->createOAuthRequestSigner($this->oauthClient(), $token);
         }
 
-        return $this->container->createDispatcherForClient(
+        $dispatcher = $this->container->createDispatcherForClient(
             $basePath,
             $requestSigner,
             $parameters
         );
+        if ($token !== null && $this->clientCertificate !== null) {
+            $dispatcher->addSubscriber(new Paysera_WalletApi_Listener_ClientCertificateSetter($this->clientCertificate));
+        }
+
+        return $dispatcher;
     }
 }

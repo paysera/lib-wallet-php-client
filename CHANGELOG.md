@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## 2.10.0
+- Added the client certificate to calls made with an access token (`Paysera_WalletApi::walletClientWithToken` and `basicClient` with a token) when the API object is created with `Paysera_WalletApi_Http_ClientCertificate`. An API host that requires a client certificate refuses these calls without it. The access token still decides who makes the call
+
 ## 2.9.0
 - Deprecated `Paysera_WalletApi_Client_WalletClient::sendTransactionFlashSms`: Wallet API removes `PUT transaction/{key}/flash/{walletId}`, so the call answers 404
 - Deprecated `Paysera_WalletApi_Client_WalletClient::acceptTransactionUsingPin` and `Paysera_WalletApi_Client_TokenRelatedWalletClient::acceptTransactionUsingCurrentPin`: Wallet API stops accepting transactions by PIN, so the call answers 400 `unsupported_grant_type`
